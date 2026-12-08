@@ -1,0 +1,43 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonIotFleetwise.Core.Models;
+using AmazonIotFleetwise.Models.Enums;
+
+namespace AmazonIotFleetwise.Models;
+
+public record ListSignalCatalogNodesRequest
+{
+    /// <summary>
+    /// The name of the signal catalog to list information about.
+    /// </summary>
+    [JsonPropertyName("name")]
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// A pagination token for the next set of results. If the results of a search are large, only a portion of the results are returned, and a nextToken pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("nextToken")]
+    public string? NextToken { get; init; }
+
+    /// <summary>
+    /// The maximum number of items to return, between 1 and 100, inclusive.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("maxResults")]
+    public int? MaxResults { get; init; }
+
+    /// <summary>
+    /// The type of node in the signal catalog.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("signalNodeType")]
+    public SignalNodeType? SignalNodeType { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
